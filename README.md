@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.SommaroyBridge_ZH-CN0060105443_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.QuiraingSkye_ZH-CN0793055710_UHD.jpg)
 
 ## Feature
 
