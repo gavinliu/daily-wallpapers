@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.SanibelMangroves_ZH-CN3894715519_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.BlueDanube_ZH-CN4053999132_UHD.jpg)
 
 ## Feature
 
