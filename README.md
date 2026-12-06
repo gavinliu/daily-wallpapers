@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.BlueDanube_ZH-CN4053999132_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_UHD.jpg)
 
 ## Feature
 
