@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.LaplandTree_ZH-CN4766952241_UHD.jpg)
 
 ## Feature
 
