@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.TempleApollo_ZH-CN4760088491_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.CheshireDeer_ZH-CN4262413621_UHD.jpg)
 
 ## Feature
 
