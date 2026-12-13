@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.PoinsettiaSparkle_ZH-CN6550906902_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.FourGait_ZH-CN9285391293_UHD.jpg)
 
 ## Feature
 
