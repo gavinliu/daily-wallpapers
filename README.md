@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.BlackForest_ZH-CN0985743298_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.Pokljuka_ZH-CN4637610167_UHD.jpg)
 
 ## Feature
 
