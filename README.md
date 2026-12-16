@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.Pokljuka_ZH-CN4637610167_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.TadamiLineTrain_ZH-CN5194778899_UHD.jpg)
 
 ## Feature
 
