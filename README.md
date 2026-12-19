@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.Ailuropoda_ZH-CN5419382955_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.Hamnoy_ZH-CN5658619076_UHD.jpg)
 
 ## Feature
 
