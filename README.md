@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.BNPsunrise_ZH-CN2905271043_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.KunmingSolstice_ZH-CN2654615633_UHD.jpg)
 
 ## Feature
 
