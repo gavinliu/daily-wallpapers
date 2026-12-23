@@ -1,6 +1,6 @@
 # Daily Wallpapers
   
-![](https://www.bing.com/th?id=OHR.EdinburghHoliday_ZH-CN6209444620_UHD.jpg)
+![](https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg)
 
 ## Feature
 
