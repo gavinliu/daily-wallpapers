@@ -7,6 +7,8 @@
     "start": "node build/index.js",
     "backfill": "node build/index.js --import",
     "verify": "node build/index.js --verify",
+    "cover:build": "node build/src/pages.js build",
+    "cover:publish": "node build/src/pages.js publish",
     "test": "yarn build && node --test build/test/*.test.js"
   },
   "dependencies": {

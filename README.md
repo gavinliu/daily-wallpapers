@@ -15,7 +15,7 @@
 <!-- daily-cover -->
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg">
-  <img src="docs/cover.webp" alt="圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)" width="100%">
+  <img src="https://raw.githubusercontent.com/gavinliu/daily-wallpapers/8731e4191cd6839cd55ad2e304f9f5f48c60b29c/docs/cover.webp" alt="圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)" width="100%">
 </picture>
 
 <p align="center">
@@ -115,6 +115,10 @@ yarn verify   # Check archive files
 ```
 
 Use `yarn start zh-cn en-us` to update just two editions. Verification checks dates, market IDs, BlurHash format and agreement between the full archive and monthly files. For older gaps, see [historical sources and backfill instructions](docs/history.md).
+
+The README cover animates from the archived mainland China BlurHash to the latest photo. GitHub Actions publishes up to three dated WebP files to GitHub Pages and verifies the new image before updating the README. Archive updates run independently of cover publishing.
+
+To preview the animation locally after building, run `yarn cover:build` and open the newest `build/pages/cover-YYYYMMDD.webp`. The generated images stay out of Git. For forks, select **GitHub Actions** as the source under **Settings → Pages**.
 
 ---
 

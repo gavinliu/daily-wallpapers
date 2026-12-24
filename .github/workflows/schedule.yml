@@ -5,14 +5,17 @@ on:
     - cron: "10 0,8,16 * * *" # UTC, catch local releases in Asia, Europe and the Americas
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency: daily-wallpapers
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      uploaded: ${{ steps.upload.outcome }}
+      sha256: ${{ steps.cover.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,15 +39,79 @@ jobs:
       - name: Check archive consistency
         run: yarn verify
 
-      - name: Publish validated changes
+      - name: Publish validated archives
         run: |
-          git add -- archives README.md docs/cover.webp
+          git add -- archives
           if git diff --cached --quiet; then exit 0; fi
           git config --local user.name "Liu Yunlong"
           git config --local user.email "gavin6liu@gmail.com"
           git commit -m "Update wallpapers for $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push origin HEAD:master
 
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Prepare dated covers
+        id: cover
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: yarn cover:build "${PAGES_URL:?}"
+
+      - uses: actions/upload-pages-artifact@v4
+        id: upload
+        if: steps.cover.outputs.sha256 != ''
+        with:
+          path: build/pages
+          retention-days: 1
+
       - name: Report failed markets
         if: steps.update.outcome == 'failure'
         run: exit 1
+
+  deploy:
+    needs: update
+    # A partial market failure does not invalidate a verified archive.
+    if: ${{ !cancelled() && needs.update.outputs.uploaded == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  readme:
+    needs: [update, deploy]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify the live cover and publish the README
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+          SHA256: ${{ needs.update.outputs.sha256 }}
+        run: |
+          corepack enable
+          yarn install --immutable
+          yarn build
+          yarn cover:publish "${PAGES_URL:?}" "${SHA256:?}"
+          git add -- README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config --local user.name "Liu Yunlong"
+          git config --local user.email "gavin6liu@gmail.com"
+          git commit -m "Update the daily README cover"
+          git push origin HEAD:master

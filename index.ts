@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { Candidate, mergeImages, validateArchive } from "./src/archive";
 import { fetchRecent } from "./src/bing";
-import { updateCover } from "./src/cover";
 import { readArchive, saveArchive, verifyMonths } from "./src/file";
 import { localDay, Market, markets, parseMarket } from "./src/markets";
 
@@ -45,7 +44,6 @@ async function main(args: string[]) {
         const today = localDay(market, new Date());
         images = await mergeImages(market, images, incoming, today);
         saveArchive(root, market, images);
-        if (market === "zh-cn") await updateCover(root, images[0]);
       }
       const first = images[images.length - 1].enddate;
       console.log(

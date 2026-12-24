@@ -40,4 +40,13 @@ test("import isolates malformed markets and leaves previous archives intact", (t
   assert.equal(readFileSync(archive, "utf8"), before);
   assert.deepEqual(readArchive(cwd, "en-ca"), [second]);
   assert.equal(run("--verify", "en-us", "en-ca").status, 0);
+
+  // Archive updates must work without a README, Pages configuration or network.
+  const mainland = {
+    ...first,
+    url: first.url.replace("EN-US7231760677", "ZH-CN2622967726"),
+  };
+  writeFileSync(file, JSON.stringify({ "zh-cn": [mainland] }));
+  assert.equal(run("--import", file).status, 0);
+  assert.deepEqual(readArchive(cwd, "zh-cn"), [mainland]);
 });
