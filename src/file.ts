@@ -19,8 +19,9 @@ function months(images: Image[]) {
   return grouped;
 }
 
-function writeChanged(file: string, content: string) {
-  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return;
+export function writeChanged(file: string, content: string | Buffer) {
+  const bytes = typeof content === "string" ? Buffer.from(content) : content;
+  if (fs.existsSync(file) && fs.readFileSync(file).equals(bytes)) return;
   fs.writeFileSync(file + ".tmp", content);
   fs.renameSync(file + ".tmp", file);
 }
@@ -32,15 +33,6 @@ export function saveArchive(root: string, market: Market, images: Image[]) {
     writeChanged(join(dir, month, "wallpapers.json"), JSON.stringify(items));
   }
   writeChanged(join(dir, "all.json"), JSON.stringify(images, null, 2));
-
-  if (market === "zh-cn") {
-    const file = join(root, "README.md");
-    const readme = fs.readFileSync(file, "utf8");
-    writeChanged(
-      file,
-      readme.replace(/^!\[\]\(.*\)$/m, `![](${images[0].url})`)
-    );
-  }
 }
 
 export function verifyMonths(root: string, market: Market, images: Image[]) {

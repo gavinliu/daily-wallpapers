@@ -38,7 +38,7 @@ jobs:
 
       - name: Publish validated changes
         run: |
-          git add -- archives README.md
+          git add -- archives README.md docs/cover.webp
           if git diff --cached --quiet; then exit 0; fi
           git config --local user.name "Liu Yunlong"
           git config --local user.email "gavin6liu@gmail.com"

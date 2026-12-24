@@ -12,11 +12,16 @@
   <a href="https://github.com/gavinliu/daily-wallpapers/actions/workflows/schedule.yml">Updates</a>
 </p>
 
-![](https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg)
+<!-- daily-cover -->
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg">
+  <img src="docs/cover.webp" alt="圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)" width="100%">
+</picture>
 
 <p align="center">
-  <sub>Latest cover · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
+  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
+<!-- /daily-cover -->
 
 ## JSON API
 

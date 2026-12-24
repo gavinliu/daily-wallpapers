@@ -137,20 +137,14 @@ test("a failed thumbnail does not mutate the archived data", async () => {
   assert.deepEqual(original, [example("20240229")]);
 });
 
-test("create all.json and monthly files, preserve README text, and detect drift", (t) => {
+test("create all.json and monthly files and detect drift", (t) => {
   const root = mkdtempSync(join(tmpdir(), "daily-wallpapers-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const md = join(root, "README.md");
-  writeFileSync(md, "# Test\n![](old)\nKeep this.\n");
   const items = [example("20240301"), example("20240229")];
   assert.deepEqual(readArchive(root, "zh-cn"), []);
   saveArchive(root, "zh-cn", items);
   assert.deepEqual(readArchive(root, "zh-cn"), items);
   verifyMonths(root, "zh-cn", items);
-  assert.equal(
-    readFileSync(md, "utf8"),
-    `# Test\n![](${items[0].url})\nKeep this.\n`
-  );
   const feb = join(root, "archives/zh-cn/202402/wallpapers.json");
   assert.deepEqual(JSON.parse(readFileSync(feb, "utf8")), [items[1]]);
   writeFileSync(feb, "[]");
