@@ -4,7 +4,10 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
-    "start": "node build/index.js"
+    "start": "node build/index.js",
+    "backfill": "node build/index.js --import",
+    "verify": "node build/index.js --verify",
+    "test": "yarn build && node --test build/test/*.test.js"
   },
   "dependencies": {
     "axios": "^1.7.7",

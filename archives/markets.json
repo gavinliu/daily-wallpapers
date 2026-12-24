@@ -1,0 +1,15 @@
+{
+  "zh-cn": { "mkt": "zh-CN", "timeZone": "Asia/Shanghai" },
+  "en-us": { "mkt": "en-US", "timeZone": "America/Los_Angeles" },
+  "en-gb": { "mkt": "en-GB", "timeZone": "Europe/London" },
+  "en-ca": { "mkt": "en-CA", "timeZone": "America/Toronto" },
+  "fr-ca": { "mkt": "fr-CA", "timeZone": "America/Toronto" },
+  "en-in": { "mkt": "en-IN", "timeZone": "Asia/Kolkata" },
+  "ja-jp": { "mkt": "ja-JP", "timeZone": "Asia/Tokyo" },
+  "de-de": { "mkt": "de-DE", "timeZone": "Europe/Berlin" },
+  "fr-fr": { "mkt": "fr-FR", "timeZone": "Europe/Paris" },
+  "it-it": { "mkt": "it-IT", "timeZone": "Europe/Rome" },
+  "es-es": { "mkt": "es-ES", "timeZone": "Europe/Madrid" },
+  "pt-br": { "mkt": "pt-BR", "timeZone": "America/Sao_Paulo" },
+  "en-row": { "mkt": "en-AU", "timeZone": "America/Los_Angeles" }
+}

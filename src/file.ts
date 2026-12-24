@@ -1,62 +1,60 @@
-import * as fs from "fs";
-
+import { isDeepStrictEqual } from "node:util";
+import * as fs from "node:fs";
+import { join } from "node:path";
 import { Image } from "./type";
+import { Market } from "./markets";
 
-function saveToArchive(images: Array<Image>, dir: string) {
-  saveAllArchive(images, dir);
-  saveMonthArchive(images, dir);
+export function readArchive(root: string, market: Market): Image[] {
+  const file = join(root, "archives", market, "all.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
 }
 
-function saveAllArchive(images: Array<Image>, dir: string) {
-  const file = dir + "/all.json";
-  const content = JSON.stringify(images, null, 2);
-  fs.writeFileSync(file, content, "utf-8");
+function months(images: Image[]) {
+  const grouped = new Map<string, Image[]>();
+  for (const item of images) {
+    const month = item.enddate.slice(0, 6);
+    if (!grouped.has(month)) grouped.set(month, []);
+    grouped.get(month)!.push(item);
+  }
+  return grouped;
 }
 
-function saveMonthArchive(images: Array<Image>, dir: string) {
-  const grouped = images.reduce((acc, item) => {
-    const month = item.enddate.substring(0, 6);
+function writeChanged(file: string, content: string) {
+  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return;
+  fs.writeFileSync(file + ".tmp", content);
+  fs.renameSync(file + ".tmp", file);
+}
 
-    var array = acc.get(month);
-    if (array == undefined) {
-      array = new Array();
-      acc.set(month, array);
+export function saveArchive(root: string, market: Market, images: Image[]) {
+  const dir = join(root, "archives", market);
+  for (const [month, items] of months(images)) {
+    fs.mkdirSync(join(dir, month), { recursive: true });
+    writeChanged(join(dir, month, "wallpapers.json"), JSON.stringify(items));
+  }
+  writeChanged(join(dir, "all.json"), JSON.stringify(images, null, 2));
+
+  if (market === "zh-cn") {
+    const file = join(root, "README.md");
+    const readme = fs.readFileSync(file, "utf8");
+    writeChanged(
+      file,
+      readme.replace(/^!\[\]\(.*\)$/m, `![](${images[0].url})`)
+    );
+  }
+}
+
+export function verifyMonths(root: string, market: Market, images: Image[]) {
+  const dir = join(root, "archives", market);
+  const expected = months(images);
+  for (const month of fs.readdirSync(dir)) {
+    if (/^\d{6}$/.test(month) && !expected.has(month)) {
+      throw new Error(`Unexpected month: ${month}`);
     }
-    array.push(item);
-
-    return acc;
-  }, new Map<string, Array<Image>>());
-
-  grouped.forEach((value, key) => {
-    const file = dir + "/" + key + "/wallpapers.json";
-    fs.mkdirSync(dir + "/" + key, { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(value), "utf-8");
-  });
+  }
+  for (const [month, items] of expected) {
+    const file = join(dir, month, "wallpapers.json");
+    if (!isDeepStrictEqual(JSON.parse(fs.readFileSync(file, "utf8")), items)) {
+      throw new Error(`Monthly archive differs from all.json: ${file}`);
+    }
+  }
 }
-
-function saveToReadme(images: Array<Image>, readmePath: string) {
-  const url = images[0].url;
-  const mdTemplate = `# Daily Wallpapers
-  
-![](${url})
-
-## Feature
-
-- Daily automatic update of bing wallpapers
-- Driving Wallpaper App Development
-
-## API
-
-\`\`\`
-https://raw.githubusercontent.com/gavinliu/daily-wallpapers/refs/heads/master/archives/zh-cn/:yyyy:MM/wallpapers.json
-\`\`\`
-
-## License
-
-MIT
-  `;
-
-  fs.writeFileSync(readmePath, mdTemplate, "utf-8");
-}
-
-export { saveToArchive, saveToReadme };

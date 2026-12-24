@@ -1,33 +1,16 @@
-import axios from "axios";
 import sharp from "sharp";
 import { encode } from "blurhash";
+import { request } from "./bing";
+import { parseThumbnailUrl } from "./image";
 
-async function generateBlurhashFromUrl(
-  imageUrl: string
-): Promise<string | null> {
-  try {
-    const response = await axios.get(imageUrl, { responseType: "arraybuffer" });
-    const imageBuffer = Buffer.from(response.data);
-
-    const image = sharp(imageBuffer);
-    const { data, info } = await image
-      .raw()
-      .ensureAlpha()
-      .toBuffer({ resolveWithObject: true });
-
-    const blurhash = encode(
-      new Uint8ClampedArray(data),
-      info.width,
-      info.height,
-      4,
-      3
-    );
-
-    return blurhash;
-  } catch (error) {
-    console.error("生成 Blurhash 时出错:", error);
-    throw error;
+export async function generateBlurhash(url: string): Promise<string> {
+  const image = await request<Buffer>(parseThumbnailUrl(url), "arraybuffer");
+  const { data, info } = await sharp(image)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  if (info.width !== 384 || info.height !== 216 || info.channels !== 4) {
+    throw new Error(`Unexpected thumbnail dimensions: ${url}`);
   }
+  return encode(new Uint8ClampedArray(data), info.width, info.height, 4, 3);
 }
-
-export { generateBlurhashFromUrl };
