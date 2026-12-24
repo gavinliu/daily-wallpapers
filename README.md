@@ -15,7 +15,7 @@
 <!-- daily-cover -->
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg">
-  <img src="https://raw.githubusercontent.com/gavinliu/daily-wallpapers/8731e4191cd6839cd55ad2e304f9f5f48c60b29c/docs/cover.webp" alt="圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)" width="100%">
+  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261224.webp" alt="圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)" width="100%">
 </picture>
 
 <p align="center">
