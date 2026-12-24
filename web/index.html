@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览 13 个地区自 2024 年以来的必应每日壁纸，按地区和日期查找、预览和分享高清原图。">
+  <title>Daily Wallpapers · 必应每日壁纸</title>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v={{revision}}">
+  <script id="editions" type="application/json" data-revision="{{revision}}">{{editions}}</script>
+  <script type="module" src="./app.js?v={{revision}}"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10.5h18m-13.5 4H8m4 0h.5m4 0h.5M7.5 18H8m4 0h.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.9 4-4M8 10l-3.5 3.5a4.3 4.3 0 0 0 6 6L14 16m-4-8 3.5-3.5a4.3 4.3 0 0 1 6 6L16 14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.45 11.45 0 0 0-3.6 22.32c.57.1.78-.24.78-.55v-2.14c-3.18.7-3.85-1.35-3.85-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.53-2.54-.29-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.15 1.17a10.98 10.98 0 0 1 5.74 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.75.12 3.04a4.4 4.4 0 0 1 1.18 3.07c0 4.4-2.68 5.37-5.23 5.66.41.36.78 1.06.78 2.13v3.15c0 .31.21.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="./"><img src="./logo.svg" width="36" height="36" alt="">Daily Wallpapers</a>
+    <div class="filters">
+      <div class="popup">
+        <button id="region" class="filter" aria-expanded="false" aria-controls="regions">
+          <svg><use href="#globe"/></svg><span>中国大陆</span><svg class="caret"><use href="#down"/></svg>
+        </button>
+        <div id="regions" class="panel" aria-label="选择地区" hidden></div>
+      </div>
+      <div class="popup">
+        <button id="date" class="filter" aria-expanded="false" aria-controls="picker">
+          <svg><use href="#calendar"/></svg>选择日期<svg class="caret"><use href="#down"/></svg>
+        </button>
+        <div id="picker" class="panel" hidden>
+          <div class="picker-head">
+            <button id="cal-prev" class="icon" aria-label="日历上个月"><svg><use href="#left"/></svg></button>
+            <select id="year" aria-label="年份"></select><select id="month" aria-label="月份"></select>
+            <button id="cal-next" class="icon" aria-label="日历下个月"><svg><use href="#right"/></svg></button>
+          </div>
+          <div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div id="days"></div>
+          <button id="latest">回到最新壁纸</button>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <button id="theme" class="icon" aria-label="切换深色模式" title="切换深色模式"><svg><use href="#moon"/></svg></button>
+      <a href="https://github.com/gavinliu/daily-wallpapers" class="icon" aria-label="GitHub 仓库" title="GitHub 仓库" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
+    </nav>
+  </header>
+  <noscript>{{fallback}}请开启 JavaScript 浏览历史壁纸。</noscript>
+  <main>
+    <section id="hero" aria-label="壁纸预览" tabindex="-1">
+      <div id="photo" class="image"></div>
+      <div class="day-controls">
+        <button class="glass prev" data-step="-1" aria-label="前一天" title="前一天 (←)"><svg><use href="#left"/></svg></button>
+        <button class="glass next" data-step="1" aria-label="后一天" title="后一天 (→)"><svg><use href="#right"/></svg></button>
+      </div>
+      <div class="hero-foot">
+        <div id="caption" aria-live="polite">
+          <time id="stamp"></time>
+          <h1></h1>
+          <p><svg><use href="#pin"/></svg><span id="location"></span><span id="credit"></span></p>
+        </div>
+        <div class="actions">
+          <button id="share" class="glass" title="复制分享链接" aria-label="复制分享链接"><svg><use href="#link"/></svg></button>
+          <button id="zoom" class="glass" title="全屏预览" aria-label="全屏预览"><svg><use href="#expand"/></svg></button>
+          <a class="original" target="_blank" rel="noopener">查看原图<svg><use href="#open"/></svg></a>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden><p></p><button id="retry">重新加载</button></div>
+    </section>
+    <section aria-labelledby="archive-title">
+      <div class="gallery-bar">
+        <h2 id="archive-title">历史壁纸</h2><span id="count"></span>
+        <div class="months">
+          <button class="icon" data-month="-1" aria-label="上个月"><svg><use href="#left"/></svg></button>
+          <label><span id="month-label"></span><svg class="caret"><use href="#down"/></svg><select id="jump" aria-label="浏览月份"></select></label>
+          <button class="icon" data-month="1" aria-label="下个月"><svg><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <div id="gallery"></div>
+    </section>
+  </main>
+  <footer>
+    <span>壁纸来自 Bing，版权归原作者所有</span>
+    <a href="https://github.com/gavinliu/daily-wallpapers#json-api" target="_blank" rel="noopener">JSON API <svg><use href="#open"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-label="全屏预览">
+    <div id="full" class="image"></div>
+    <button class="glass prev" data-step="-1" aria-label="上一张"><svg><use href="#left"/></svg></button>
+    <button class="glass next" data-step="1" aria-label="下一张"><svg><use href="#right"/></svg></button>
+    <button class="glass exit" aria-label="关闭预览" title="关闭 (Esc)" autofocus><svg><use href="#close"/></svg></button>
+    <div class="viewer-foot"><span></span><a class="original" target="_blank" rel="noopener">查看原图<svg><use href="#open"/></svg></a></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

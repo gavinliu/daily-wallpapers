@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import sharp from "sharp";
 import { validateArchive } from "./archive";
 import { request } from "./bing";
 import { generateCover } from "./cover";
 import { readArchive, writeChanged } from "./file";
+import { siteFiles } from "./site";
 import { Image } from "./type";
 
 const coverBlock = /<!-- daily-cover -->[\s\S]*?<!-- \/daily-cover -->/;
@@ -53,26 +54,6 @@ ${picture(image, url)}
 <!-- /daily-cover -->`;
 }
 
-function indexPage(image: Image) {
-  return `<!doctype html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Wallpapers · ${image.enddate}</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101216; color: #eee; font: 1rem/1.6 system-ui; }
-  figure { max-width: 1152px; margin: 1rem; text-align: center; }
-  img { display: block; margin-bottom: 1rem; }
-  a { color: inherit; }
-</style>
-<figure>
-  ${picture(image, filename(image))}
-  <figcaption><a href="${image.url}">${credit(image)}</a></figcaption>
-</figure>
-</html>
-`;
-}
-
 async function previousCover(url: string) {
   try {
     const bytes = await request<Buffer>(url, "arraybuffer");
@@ -92,7 +73,6 @@ export async function buildCovers(
   const dir = join(root, "build", "pages");
   const { block } = readCover(root);
   const latest = images[0];
-  if (base && block === markup(latest, coverUrl(base, latest))) return;
 
   const covers = images.slice(0, 3);
   const current =
@@ -107,14 +87,52 @@ export async function buildCovers(
   let sha256 = "";
   for (const image of covers) {
     const cached =
-      base && linked && image.enddate <= linked.enddate && image !== latest
+      base && linked && image.enddate <= linked.enddate
         ? await previousCover(coverUrl(base, image))
         : undefined;
     const bytes = cached ?? (await render(image));
     writeChanged(join(dir, filename(image)), bytes);
     if (image === latest) sha256 = digest(bytes);
   }
-  writeChanged(join(dir, "index.html"), indexPage(latest));
+  return sha256;
+}
+
+export async function buildPages(
+  root: string,
+  base?: string,
+  render = generateCover
+) {
+  const { files, revision } = siteFiles(root);
+  const images = readArchive(root, "zh-cn");
+  const latest = images[0];
+  if (
+    base &&
+    readCover(root).block === markup(latest, coverUrl(base, latest))
+  ) {
+    // A different region or a site change can still require a full deployment.
+    const url = new URL("version.json", coverUrl(base, latest));
+    url.searchParams.set("v", revision);
+    try {
+      const current = await request<{ revision: string }>(url.href, "json");
+      if (current.revision === revision) return;
+    } catch {
+      // First upload or missing version. Build the complete site.
+    }
+  }
+  const sha256 = await buildCovers(root, images, base, render);
+  for (const [name, content] of files) {
+    const path = join(root, "build", "pages", name);
+    mkdirSync(dirname(path), { recursive: true });
+    const html = name === "index.html";
+    writeChanged(
+      path,
+      html
+        ? content.replace("{{fallback}}", () =>
+            picture(latest, filename(latest))
+          )
+        : content
+    );
+  }
   return sha256;
 }
 
@@ -147,18 +165,17 @@ export async function publishCover(
 
 async function main([command, base, expected]: string[]) {
   const root = process.cwd();
-  const images = readArchive(root, "zh-cn");
-  validateArchive("zh-cn", images);
-
   if (command === "build") {
-    const sha256 = await buildCovers(root, images, base);
+    const sha256 = await buildPages(root, base);
     if (sha256 && process.env.GITHUB_OUTPUT) {
       appendFileSync(process.env.GITHUB_OUTPUT, `sha256=${sha256}\n`);
     }
     console.log(
-      sha256 ? `Built build/pages/${filename(images[0])}` : "Cover is current"
+      sha256 ? "Built gallery in build/pages" : "Gallery and cover are current"
     );
   } else if (command === "publish" && base && expected) {
+    const images = readArchive(root, "zh-cn");
+    validateArchive("zh-cn", images);
     await publishCover(root, images[0], base, expected);
   } else {
     throw new Error(

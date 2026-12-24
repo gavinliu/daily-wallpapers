@@ -57,9 +57,6 @@ test("animate the archived hash once and link only the verified Pages bytes", as
   assert.ok(sha);
   assert.equal(readFileSync(readme, "utf8"), original);
   assert.equal(existsSync(join(root, "docs", "cover.webp")), false);
-  const index = readFileSync(join(dir, "index.html"), "utf8");
-  assert.ok(index.includes('src="cover-20240102.webp"'));
-  assert.ok(index.includes("A &quot;test&quot; &lt;photo&gt; &amp; credit"));
   const animation = readFileSync(join(dir, "cover-20240102.webp"));
   assert.equal(sha, createHash("sha256").update(animation).digest("hex"));
   const meta = await sharp(animation, { animated: true }).metadata();
@@ -91,8 +88,6 @@ test("animate the archived hash once and link only the verified Pages bytes", as
   );
   assert.ok(md.includes("A &quot;test&quot; &lt;photo&gt; &amp; credit"));
 
-  assert.equal(await buildCovers(root, [latest], base), undefined);
-  assert.equal(existsSync(dir), false);
   assert.equal(get.mock.callCount(), 2);
 
   // On a new day the previous animation is copied into the replacement site.
@@ -139,7 +134,6 @@ test("replace the entire site with three covers, protecting the last link across
     "cover-20240103.webp",
     "cover-20240104.webp",
     "cover-20240105.webp",
-    "index.html",
   ]);
 
   const stale = before + `<img src="${base}/cover-20240101.webp">` + after;
@@ -152,7 +146,6 @@ test("replace the entire site with three covers, protecting the last link across
     "cover-20240101.webp",
     "cover-20240104.webp",
     "cover-20240105.webp",
-    "index.html",
   ]);
   assert.equal(readFileSync(readme, "utf8"), stale);
 });

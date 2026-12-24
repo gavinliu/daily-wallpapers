@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://gavinliu.github.io/daily-wallpapers/">Browse wallpapers</a> &nbsp; · &nbsp;
   <a href="#json-api">JSON API</a> &nbsp; · &nbsp;
   <a href="#editions">Editions</a> &nbsp; · &nbsp;
   <a href="#blurhash-previews">BlurHash</a> &nbsp; · &nbsp;
@@ -22,6 +23,8 @@
   <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
 <!-- /daily-cover -->
+
+Browse the [wallpaper gallery](https://gavinliu.github.io/daily-wallpapers/) by region and date. Each selection has a shareable link, such as [Japan on 4 July 2025](https://gavinliu.github.io/daily-wallpapers/?market=ja-jp&date=2025-07-04). Use the arrow keys to move between days.
 
 ## JSON API
 
@@ -118,7 +121,14 @@ Use `yarn start zh-cn en-us` to update just two editions. Verification checks da
 
 The README cover animates from the archived mainland China BlurHash to the latest photo. GitHub Actions publishes up to three dated WebP files to GitHub Pages and verifies the new image before updating the README. Archive updates run independently of cover publishing.
 
-To preview the animation locally after building, run `yarn cover:build` and open the newest `build/pages/cover-YYYYMMDD.webp`. The generated images stay out of Git. For forks, select **GitHub Actions** as the source under **Settings → Pages**.
+To preview the gallery and covers locally, run the following commands and open [localhost:4317](http://localhost:4317/). Building the covers needs access to Bing.
+
+```sh
+yarn pages:build
+python3 -m http.server 4317 --bind 127.0.0.1 --directory build/pages
+```
+
+The gallery loads one month of JSON at a time and displays BlurHash placeholders while the photos load from Bing. Site files, monthly data and generated covers are published together from `build/pages/`. Generated files stay out of Git. For forks, select **GitHub Actions** as the source under **Settings → Pages**.
 
 ---
 

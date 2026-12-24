@@ -9,7 +9,7 @@ export function readArchive(root: string, market: Market): Image[] {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
 }
 
-function months(images: Image[]) {
+export function months(images: Image[]) {
   const grouped = new Map<string, Image[]>();
   for (const item of images) {
     const month = item.enddate.slice(0, 6);

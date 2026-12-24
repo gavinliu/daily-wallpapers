@@ -51,7 +51,7 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
 
-      - name: Prepare dated covers
+      - name: Build the wallpaper gallery and dated covers
         id: cover
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}

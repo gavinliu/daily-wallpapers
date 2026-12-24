@@ -1,0 +1,216 @@
+:root {
+  --paper: #fff;
+  --ink: #161c26;
+  --quiet: #687283;
+  --line: #e1e5ea;
+  --wash: #f3f5f8;
+  --accent: #007d74;
+  --tint: #e7f8f4;
+  --gutter: clamp(22px, 5vw, 92px);
+  --shadow: 0 12px 42px #0b233526, 0 1px 4px #0b23350e;
+  color-scheme: light;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #101317;
+  --ink: #f4f6f8;
+  --quiet: #a7b0bd;
+  --line: #343942;
+  --wash: #232830;
+  --accent: #65ded0;
+  --tint: #193834;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p { margin: 0 }
+body { background: var(--paper); color: var(--ink) }
+body:has(dialog[open]) { overflow: hidden }
+header, main, footer, noscript { width: min(calc(100% - var(--gutter) * 2), 1420px); margin-inline: auto }
+button, select, a { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button, select { border: 0; background: none; padding: 0 }
+a { text-decoration: none }
+button, a { display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+button:disabled { opacity: .32; cursor: default }
+button, a { transition: background-color .18s, box-shadow .18s, color .18s }
+:focus-visible, label:focus-within { outline: 3px solid #28afcf; outline-offset: 2px }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.icons { position: absolute; width: 0; height: 0; overflow: hidden }
+.icon, .glass { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0 }
+.icon:not(:disabled):hover, .filter:hover, .months label:hover, #days button:enabled:hover, .picker-head select:hover { background: var(--wash) }
+.caret { width: 15px; height: 15px; stroke-width: 2; color: var(--quiet) }
+header, .filters, nav, .actions, .gallery-bar, .months, footer, .picker-head { display: flex; align-items: center }
+header { height: 88px; gap: 20px; position: relative; z-index: 2 }
+.brand { margin-right: auto; gap: 11px; font-size: 23px; font-weight: 750; letter-spacing: -.9px; white-space: nowrap }
+nav { gap: 5px; position: relative; padding-left: 16px }
+nav::before { content: ""; position: absolute; left: 0; height: 21px; width: 1px; background: var(--line) }
+nav a svg { width: 22px; height: 22px }
+.filters { gap: 12px }
+.filter { gap: 9px; border: 1px solid var(--line); height: 40px; padding: 0 14px; font-size: 14px; font-weight: 500; border-radius: 11px }
+.filter svg:first-child { width: 18px }
+.filter[aria-expanded=true] { background: var(--wash) }
+.filter[aria-expanded=true] .caret { transform: rotate(180deg) }
+.popup { position: relative }
+.panel {
+  position: absolute; top: calc(100% + 10px); right: 0; padding: 8px;
+  max-height: min(68dvh, 560px); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); background: var(--paper); border-radius: 16px;
+  box-shadow: var(--shadow); font-size: 14px;
+}
+#regions { width: 248px }
+#regions button { width: 100%; padding: 9px 10px; justify-content: start; border-radius: 9px }
+#regions small { margin-left: auto; color: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums }
+#regions button:hover, #latest:hover { background: var(--wash) }
+#regions [aria-current] { color: var(--accent); background: var(--tint); font-weight: 600 }
+#regions svg { width: 16px }
+#picker { width: min(330px, 100% + 220px); padding: 14px }
+.picker-head { justify-content: space-between; margin-bottom: 12px }
+.picker-head select { font-size: 16px; font-weight: 600; border-radius: 8px; padding: 6px 4px }
+.week, #days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center }
+.week { color: var(--quiet); margin: 0 0 6px; font-size: 13px }
+#days button { width: 100%; aspect-ratio: 1; border-radius: 50%; font-variant-numeric: tabular-nums }
+#days button[aria-current], #days button[aria-current]:hover { background: var(--tint); color: var(--accent); font-weight: 750; box-shadow: inset 0 0 0 1px var(--accent) }
+#latest { width: 100%; border-top: 1px solid var(--line); padding: 12px 0 4px; color: var(--accent); margin-top: 12px; font-weight: 600 }
+
+/* The large photo and the thumbnails share the same loading transition. */
+#hero, .tile { position: relative; isolation: isolate; overflow: hidden; background: #364353; color: white }
+#hero {
+  --frame: clamp(408px, min(37vw, 58vh), 610px);
+  --center: calc(var(--frame) * .5);
+  display: grid; grid-template-rows: minmax(140px, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  min-height: var(--frame); border-radius: 22px; outline: none; touch-action: pan-y pinch-zoom;
+}
+.day-controls { position: relative }
+.day-controls .glass { top: min(var(--center), 100% - 40px) }
+.image, .image img, .image canvas, #hero::after, .tile::after { position: absolute; inset: 0; width: 100%; height: 100% }
+.image { z-index: -2 }
+.image img, .image canvas { object-fit: cover; display: block }
+.image img { opacity: 0; transition: opacity .48s ease, transform .6s ease }
+.image img.ready { opacity: 1 }
+.image.failed::after { content: "预览暂不可用"; position: absolute; top: 25%; left: 50%; transform: translateX(-50%); font-size: 13px; background: #121518a6; padding: 5px 12px; border-radius: 8px; white-space: nowrap }
+#hero::after, .tile::after { content: ""; z-index: -1; pointer-events: none; background: linear-gradient(0deg, #060c15bb, #060c1555 29%, transparent 65%), linear-gradient(55deg, #050a1152, transparent 49%) }
+.hero-foot { margin: 0 3% calc(var(--frame) * .08); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px }
+#caption { text-shadow: 0 1px 5px #0004; min-width: 0; overflow-wrap: anywhere }
+#stamp { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; letter-spacing: .5px; font-variant-numeric: tabular-nums }
+#stamp::before { content: ""; height: 2px; width: 25px; background: currentColor }
+h1 { font-size: clamp(32px, 3.05vw, 50px); letter-spacing: .02em; line-height: 1.22; margin: 10px 0 13px; font-weight: 650 }
+h1.long { font-size: clamp(21px, 2.1vw, 34px); letter-spacing: 0; text-wrap: balance }
+#caption p { color: #fffffff0; font-size: 14px; line-height: 1.6 }
+#caption p svg { width: 16px; height: 21px; vertical-align: middle; margin: -2px 5px 0 0 }
+#credit { color: #ffffffdf }
+#location:not(:empty) + #credit::before { content: "·"; padding: 0 10px }
+#credit:empty { display: none }
+.glass { color: white; background: #14192255; backdrop-filter: blur(16px); border: 1px solid #ffffff54; width: 44px; height: 44px }
+.glass:enabled:hover { background: #171b24ab }
+.prev, .next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1 }
+.prev { left: 22px }
+.next { right: 22px }
+.prev svg, .next svg { width: 24px; height: 24px }
+.actions { gap: 12px; flex-shrink: 0 }
+.original { color: #181d27; background: white; height: 44px; padding: 0 19px; border-radius: 24px; font-size: 14px; font-weight: 600; flex-shrink: 0 }
+.original svg { width: 18px; height: 18px; stroke-width: 2 }
+.original:hover { background: #e4f8f6 }
+#error { position: absolute; inset: 0; z-index: 2; background: #202c39; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 18px; text-align: center }
+#hero[aria-busy] .hero-foot, #viewer[aria-busy] .viewer-foot { visibility: hidden }
+#hero[aria-busy]::before, #viewer[aria-busy]::before { content: "正在加载壁纸…"; position: absolute; inset: 0; display: grid; place-items: center; background: #172331a6; color: white }
+#retry { background: #ffffff29; border: 1px solid #ffffff54; padding: 7px 16px; border-radius: 12px }
+
+.gallery-bar { margin: 34px 0 20px; gap: 14px }
+h2 { font-size: 24px; font-weight: 650; letter-spacing: .01em }
+#count { color: var(--quiet); font-size: 14px }
+.months { margin-left: auto; gap: 5px; font-size: 16px; font-weight: 600 }
+.months .icon { width: 36px; height: 36px }
+.months svg:not(.caret) { width: 18px }
+.months label { display: flex; align-items: center; gap: 7px; position: relative; padding: 6px 9px; border-radius: 9px }
+#jump { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100% }
+#gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.45vw, 24px) }
+.tile { border-radius: 14px; aspect-ratio: 16/10; display: block; text-align: left; width: 100% }
+.tile::after { background: linear-gradient(0deg, #080d16bc, #080d1622 46%, transparent 70%) }
+.tile strong, .tile time { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-shadow: 0 1px 4px #0005 }
+.tile .info { position: absolute; inset: auto 17px 14px }
+.tile strong { font-size: 16px; font-weight: 570 }
+.tile time { color: #ffffffe6; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 3px }
+.tile[aria-current] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent) }
+.tile .tick { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 50%; color: #00675f; background: white; display: none; place-items: center; box-shadow: 0 1px 5px #0003 }
+.tick svg { width: 16px; height: 16px; stroke-width: 3 }
+.tile[aria-current] .tick { display: grid }
+@media (hover: hover) { .tile:hover img { transform: scale(1.055) } }
+footer { margin-top: 44px; padding: 24px 0 32px; border-top: 1px solid var(--line); justify-content: space-between; font-size: 13px; color: var(--quiet) }
+footer svg { width: 16px; height: 16px }
+footer a:hover { color: var(--accent) }
+#toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); color: white; padding: 10px 18px; background: #101722f2; box-shadow: var(--shadow); border-radius: 12px; max-width: 90%; width: max-content; font-size: 14px; z-index: 3 }
+#viewer { padding: 0; border: 0; background: #07090c; color: #fff; width: 100vw; height: 100dvh; max-width: none; max-height: none; isolation: isolate; touch-action: pan-y pinch-zoom }
+#viewer::backdrop { background: #07090c }
+#full img, #full canvas { object-fit: contain }
+.exit { position: absolute; right: 22px; top: 22px }
+.viewer-foot { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 48px 28px 24px; background: linear-gradient(transparent,#030509b0); font-size: 14px }
+
+@media (max-width: 1080px) {
+  :root { --gutter: 3.5vw }
+  #gallery { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  #credit { display: block }
+  #location:not(:empty) + #credit::before { content: none }
+}
+@media (max-width: 820px) {
+  header { gap: 12px; height: 76px }
+  .brand { font-size: 20px; gap: 8px }
+  .brand img { width: 31px; height: 31px }
+  nav { gap: 0; padding-left: 0 }
+  nav::before { display: none }
+  .filters { gap: 8px }
+  .filter { padding: 0 10px; gap: 6px }
+  #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .hero-foot { margin: 0 24px 24px; gap: 12px; flex-direction: column; align-items: stretch }
+  .actions .original { margin-left: auto }
+  .actions { gap: 8px }
+  .prev { left: 12px }
+  .next { right: 12px }
+}
+@media (max-width: 700px) {
+  :root { --gutter: 16px }
+  header { flex-wrap: wrap; height: auto; padding: 14px 0 16px; row-gap: 12px }
+  .filters { order: 1; width: 100%; gap: 10px }
+  .popup { flex: 1 }
+  .filter { width: 100%; padding: 0 6px }
+  #region span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .popup { min-width: 0 }
+  #regions { left: 0; right: auto }
+  #picker { width: min(330px, 100vw - 32px) }
+  #hero { --frame: clamp(360px, 92vw, 455px); --center: calc(var(--frame) * .33); border-radius: 16px }
+  #hero::after { background: linear-gradient(0deg, #050b13da, #060c1540 56%, transparent 83%) }
+  .hero-foot { margin: 0 18px 18px; gap: 15px }
+  #stamp { font-size: 12px; gap: 8px }
+  #stamp::before { width: 18px }
+  h1 { font-size: 26px; margin: 6px 0 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+  #caption p { font-size: 12px; line-height: 1.55 }
+  #caption p svg { width: 14px; height: 16px }
+  #credit { margin-top: 2px }
+  .glass { width: 36px; height: 36px }
+  .glass svg { width: 18px; height: 18px }
+  .original { height: 36px; font-size: 13px; padding: 0 13px; margin-left: auto; gap: 4px }
+  .gallery-bar { margin: 23px 0 14px; gap: 9px }
+  h2 { font-size: 19px }
+  #count { font-size: 12px }
+  .months { font-size: 14px; gap: 0; margin-right: -5px }
+  .months .icon { width: 30px }
+  .months label { padding: 6px 2px; gap: 2px }
+  .months .caret { width: 13px }
+  #gallery { gap: 12px }
+  .tile { aspect-ratio: 1.4; border-radius: 10px }
+  .tile .info { inset: auto 10px 8px }
+  .tile strong { font-size: 14px }
+  .tile time { font-size: 11px; margin-top: 0 }
+  .tile .tick { top: 7px; right: 7px; width: 19px; height: 19px }
+  .tile[aria-current] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent) }
+  footer { font-size: 11px; margin-top: 26px }
+  footer a { gap: 2px }
+  .viewer-foot { padding: 30px 16px 18px; gap: 10px; font-size: 12px }
+}
+@media (max-width: 375px) {
+  #count { display: none }
+  .filter { font-size: 13px; gap: 4px }
+  .filter svg:first-child { width: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important }
+}
