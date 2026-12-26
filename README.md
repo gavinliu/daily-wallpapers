@@ -15,12 +15,12 @@
 
 <!-- daily-cover -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.DerbyshireSnow_ZH-CN5725497492_UHD.jpg">
-  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261226.webp" alt="峰区国家公园，德比郡，英格兰 (© Pete Rowbottom/Getty Images)" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.GreenlandAurora_ZH-CN4310467098_UHD.jpg">
+  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261227.webp" alt="北极光，伊卢利萨特上空，格陵兰岛 (© nevereverro/Getty Images)" width="100%">
 </picture>
 
 <p align="center">
-  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.DerbyshireSnow_ZH-CN5725497492_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
+  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.GreenlandAurora_ZH-CN4310467098_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
 <!-- /daily-cover -->
 
