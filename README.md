@@ -15,12 +15,12 @@
 
 <!-- daily-cover -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.GreenlandAurora_ZH-CN4310467098_UHD.jpg">
-  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261227.webp" alt="北极光，伊卢利萨特上空，格陵兰岛 (© nevereverro/Getty Images)" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.GwaliorTemple_ZH-CN4486212672_UHD.jpg">
+  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261228.webp" alt="萨斯巴胡神庙，瓜廖尔堡，中央邦，印度 (© ImagesofIndia/Shutterstock)" width="100%">
 </picture>
 
 <p align="center">
-  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.GreenlandAurora_ZH-CN4310467098_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
+  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.GwaliorTemple_ZH-CN4486212672_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
 <!-- /daily-cover -->
 
