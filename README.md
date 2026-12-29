@@ -15,12 +15,12 @@
 
 <!-- daily-cover -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.BoholHills_ZH-CN4967737103_UHD.jpg">
-  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261229.webp" alt="巧克力山，薄荷岛，菲律宾 (© Maciej Rutkowski/Getty Images)" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.CastleCalascio_ZH-CN6979266451_UHD.jpg">
+  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261230.webp" alt="卡拉肖堡，阿布鲁佐大区，意大利 (© Robert Harding/Adobe Stock)" width="100%">
 </picture>
 
 <p align="center">
-  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.BoholHills_ZH-CN4967737103_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
+  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.CastleCalascio_ZH-CN6979266451_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
 <!-- /daily-cover -->
 
