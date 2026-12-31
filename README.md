@@ -15,12 +15,12 @@
 
 <!-- daily-cover -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.LondonNYE_ZH-CN5407461757_UHD.jpg">
-  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20261231.webp" alt="跨年夜午夜的大本钟，伦敦，英格兰 (© oversnap/Getty Images)" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.TreeLions_ZH-CN7162636551_UHD.jpg">
+  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20270101.webp" alt="在树上休息的狮子，塞伦盖蒂国家公园，坦桑尼亚 (© Photoservice/Getty Images Plus)" width="100%">
 </picture>
 
 <p align="center">
-  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.LondonNYE_ZH-CN5407461757_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
+  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.TreeLions_ZH-CN7162636551_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
 <!-- /daily-cover -->
 
