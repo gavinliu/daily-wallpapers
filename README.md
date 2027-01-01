@@ -15,12 +15,12 @@
 
 <!-- daily-cover -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.TreeLions_ZH-CN7162636551_UHD.jpg">
-  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20270101.webp" alt="在树上休息的狮子，塞伦盖蒂国家公园，坦桑尼亚 (© Photoservice/Getty Images Plus)" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://www.bing.com/th?id=OHR.BlancMassif_ZH-CN6091760978_UHD.jpg">
+  <img src="https://gavinliu.github.io/daily-wallpapers/cover-20270102.webp" alt="倒映在谢泽里湖群中的勃朗峰山群，夏慕尼，上萨瓦省，法国 (© Roberto Moiola/Getty Images)" width="100%">
 </picture>
 
 <p align="center">
-  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.TreeLions_ZH-CN7162636551_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
+  <sub>Latest cover · <a href="https://www.bing.com/th?id=OHR.BlancMassif_ZH-CN6091760978_UHD.jpg">Open UHD</a> · <a href="archives/zh-cn/all.json">Mainland China archive and credits</a></sub>
 </p>
 <!-- /daily-cover -->
 
